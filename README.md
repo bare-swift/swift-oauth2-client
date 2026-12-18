@@ -6,10 +6,12 @@ Composes with [`swift-bearer`](https://github.com/bare-swift/swift-bearer) (reso
 
 Part of the [bare-swift](https://github.com/bare-swift) ecosystem.
 
+> **Foundation note.** This package does not import Foundation itself, but it depends on [swift-crypto](https://github.com/apple/swift-crypto), which links Foundation transitively. Per [RFC-0045](https://github.com/bare-swift/bare-swift/blob/main/rfcs/0045-phase-39-anchor-server-primitives-arc.md) decision D1, swift-crypto is the one sanctioned Foundation-linking dependency, for auth-tier packages only.
+
 ## Install
 
 ```swift
-.package(url: "https://github.com/bare-swift/swift-oauth2-client.git", from: "0.3.0")
+.package(url: "https://github.com/bare-swift/swift-oauth2-client.git", from: "0.3.1")
 ```
 
 ```swift

@@ -10,6 +10,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 ### Changed
 - Minimum toolchain raised to Swift 6.4 (`swift-tools-version: 6.4`), per [RFC-0044](https://github.com/bare-swift/bare-swift/blob/main/rfcs/0044-swift-6.4-toolchain-floor.md). CI now builds and tests on Swift 6.4 on macOS and Linux. No source or API changes.
 
+## [0.3.1] - 2026-12-18
+
+### Changed
+- `PKCE.swift` no longer imports Foundation; the SHA-256 input is passed as `[UInt8]`.
+
+### Known limitation
+- swift-crypto still links Foundation transitively. Per RFC-0045 decision D1 it is the one sanctioned Foundation-linking dependency, for auth-tier packages only.
+
 ## [0.3.0] — 2026-05-17
 
 ### Added — Token caching
