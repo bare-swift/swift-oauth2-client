@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Changed
+- `PKCE.swift` no longer imports Foundation; the SHA-256 input is passed as `[UInt8]`.
+
+### Known limitation
+- swift-crypto still links Foundation transitively. Per RFC-0045 decision D1 it is the one sanctioned Foundation-linking dependency, for auth-tier packages only.
+
 ## [0.3.0] — 2026-05-17
 
 ### Added — Token caching
