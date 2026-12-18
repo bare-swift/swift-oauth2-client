@@ -1,8 +1,7 @@
 // SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
 // Copyright (c) 2026 The bare-swift Project Authors.
 
-import Crypto
-import Foundation  // internal use only — bridge to swift-crypto's Data API
+import Crypto  // swift-crypto still links Foundation transitively; this target no longer imports it directly
 
 /// RFC 7636 § 4.3 `code_challenge_method` for the PKCE extension to the
 /// OAuth 2.0 authorization-code grant.
@@ -52,7 +51,7 @@ extension OAuth2Client {
             case .plain:
                 return verifier
             case .s256:
-                let digest = SHA256.hash(data: Data(verifier.utf8))
+                let digest = SHA256.hash(data: Array(verifier.utf8))
                 return Base64.urlEncode(Array(digest))
             }
         }
