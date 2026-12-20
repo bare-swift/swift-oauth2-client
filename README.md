@@ -11,7 +11,7 @@ Part of the [bare-swift](https://github.com/bare-swift) ecosystem.
 ## Install
 
 ```swift
-.package(url: "https://github.com/bare-swift/swift-oauth2-client.git", from: "0.3.1")
+.package(url: "https://github.com/bare-swift/swift-oauth2-client.git", from: "0.4.0")
 ```
 
 ```swift
